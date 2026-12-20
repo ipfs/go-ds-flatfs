@@ -102,6 +102,9 @@ func ParseShardFunc(str string) (*ShardIdV1, error) {
 	if err != nil {
 		return nil, fmt.Errorf("invalid parameter: %v", err)
 	}
+	if param <= 0 {
+		return nil, fmt.Errorf("invalid parameter: must be positive, got %d", param)
+	}
 
 	switch funName {
 	case "prefix":

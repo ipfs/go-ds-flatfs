@@ -1154,3 +1154,23 @@ func TestSuite(t *testing.T) {
 
 	dstest.SubtestAll(t, ds)
 }
+
+func TestParseShardFuncRejectsNonPositiveParam(t *testing.T) {
+	cases := []string{
+		"/repo/flatfs/shard/v1/prefix/-1",
+		"/repo/flatfs/shard/v1/suffix/-2",
+		"/repo/flatfs/shard/v1/next-to-last/-1",
+		"/repo/flatfs/shard/v1/next-to-last/-3",
+		"/repo/flatfs/shard/v1/prefix/0",
+		"/repo/flatfs/shard/v1/suffix/0",
+		"/repo/flatfs/shard/v1/next-to-last/0",
+	}
+	for _, tc := range cases {
+		t.Run(tc, func(t *testing.T) {
+			id, err := flatfs.ParseShardFunc(tc)
+			if err == nil {
+				t.Fatalf("expected error for %q, got %v", tc, id)
+			}
+		})
+	}
+}
